@@ -37,4 +37,14 @@ posts.sort((a, b) => b.date.localeCompare(a.date));
 
 fs.writeFileSync(path.join(outDir, "posts.json"), JSON.stringify(posts));
 fs.copyFileSync(path.join(root, "content", "site.json"), path.join(outDir, "site.json"));
+
+// Google için site haritası ve robots.txt
+const site = (process.env.URL || "https://bozkurtramazansahin-site.netlify.app").replace(/\/$/, "");
+const last = posts[0]?.date || new Date().toISOString().slice(0, 10);
+const pages = ["/", "/calisma/katilimci-yonetim/", "/calisma/katilimci-yonetim/simulasyon/"];
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+  .map((p) => `  <url><loc>${site}${p}</loc><lastmod>${last}</lastmod></url>`)
+  .join("\n")}\n</urlset>\n`;
+fs.writeFileSync(path.join(root, "public", "sitemap.xml"), xml);
+fs.writeFileSync(path.join(root, "public", "robots.txt"), `User-agent: *\nDisallow: /admin/\n\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`${posts.length} yazı yazıldı.`);
