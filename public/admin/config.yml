@@ -1,0 +1,102 @@
+# Yönetim paneli ayarları (Decap CMS)
+# GITHUB-KULLANICI-ADI kısmını kendi GitHub kullanıcı adınızla değiştirin.
+backend:
+  name: github
+  repo: GITHUB-KULLANICI-ADI/bozkurtramazansahin-site
+  branch: main
+  commit_messages:
+    create: "Yeni {{collection}}: {{slug}}"
+    update: "Güncelleme {{collection}}: {{slug}}"
+    delete: "Silindi {{collection}}: {{slug}}"
+
+locale: tr
+site_url: https://bozkurtramazansahin.com
+display_url: https://bozkurtramazansahin.com
+logo_url: ""
+
+media_folder: public/images
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: blog
+    label: Blog yazıları
+    label_singular: Blog yazısı
+    folder: content/blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: ["date", "title"]
+    summary: "{{title}} · {{date}}"
+    fields:
+      - { name: title, label: Başlık, widget: string }
+      - { name: date, label: Tarih, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD" }
+      - { name: summary, label: "Kısa özet (kartta görünür)", widget: text, required: false }
+      - name: color
+        label: Kart rengi
+        widget: select
+        default: teal
+        options:
+          - { label: Petrol mavisi, value: teal }
+          - { label: Mercan, value: coral }
+          - { label: Deniz, value: sea }
+          - { label: Hardal, value: mustard }
+      - { name: cover, label: "Kapak görseli (isteğe bağlı)", widget: image, required: false }
+      - { name: body, label: Yazı, widget: markdown }
+      - { name: title_en, label: "İngilizce başlık (isteğe bağlı)", widget: string, required: false }
+      - { name: summary_en, label: "İngilizce kısa özet", widget: text, required: false }
+      - { name: body_en, label: "İngilizce yazı (boşsa Türkçesi gösterilir)", widget: markdown, required: false }
+
+  - name: ayarlar
+    label: Site bilgileri
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Hakkımda ve iletişim
+        file: content/site.json
+        fields:
+          - { name: name, label: Ad soyad, widget: string }
+          - { name: tagline, label: "Başlık altı (örn. alanınız, unvanınız)", widget: string, required: false }
+          - { name: tagline_en, label: "Başlık altı – İngilizce", widget: string, required: false }
+          - { name: bio, label: "Kısa biyografi (ana sayfa)", widget: text, required: false }
+          - { name: bio_en, label: "Kısa biyografi – İngilizce", widget: text, required: false }
+          - { name: about, label: "Hakkında bölümü", widget: text, required: false }
+          - { name: about_en, label: "Hakkında bölümü – İngilizce", widget: text, required: false }
+          - { name: institution, label: "Kurum / bölüm", widget: string, required: false }
+          - { name: email, label: E-posta, widget: string, required: false }
+          - name: links
+            label: Bağlantılar
+            label_singular: Bağlantı
+            widget: list
+            required: false
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: "Ad (örn. LinkedIn)", widget: string }
+              - { name: label_en, label: "Ad – İngilizce", widget: string, required: false }
+              - { name: url, label: Adres, widget: string }
+          - name: projects
+            label: Projeler
+            label_singular: Proje
+            widget: list
+            required: false
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Proje adı, widget: string }
+              - { name: summary, label: Kısa açıklama, widget: text }
+              - { name: title_en, label: "Proje adı – İngilizce", widget: string, required: false }
+              - { name: summary_en, label: "Kısa açıklama – İngilizce", widget: text, required: false }
+              - { name: years, label: "Yıllar (örn. 2024–2026)", widget: string, required: false }
+          - name: timeline
+            label: Özgeçmiş
+            label_singular: Özgeçmiş satırı
+            widget: list
+            required: false
+            summary: "{{years}} · {{title}}"
+            fields:
+              - { name: years, label: "Dönem (örn. 2022 – bugün)", widget: string }
+              - { name: title, label: "Görev / eğitim", widget: string }
+              - { name: years_en, label: "Dönem – İngilizce", widget: string, required: false }
+              - { name: title_en, label: "Görev / eğitim – İngilizce", widget: string, required: false }

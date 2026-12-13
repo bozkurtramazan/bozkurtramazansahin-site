@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bozkurt Ramazan Şahin</title>
+<meta name="description" content="Bozkurt Ramazan Şahin'in kişisel web sitesi / personal website: suç istihbaratı, kamu yönetimi, kamu güvenliği.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1d24);--ink:light-dark(#12242b,#e8f0f2);--mut:light-dark(#4d5f66,#a3b6bc);--deep:#0f3b4a;--deep2:#0b2b36;--acc:#ff5a3c;--pan:light-dark(#eef4f5,#11303a);--line:light-dark(#d6e2e5,#1f4551)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,button,.lab{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+h1,h2{line-height:1.05;margin:0 0 .5em}h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:19px;line-height:1.25;margin:0 0 .35em}
+a{color:inherit}img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--deep2);color:#fff;padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:800 19px Archivo,sans-serif;text-decoration:none;margin-right:auto;padding-block:10px}
+.logo span{color:var(--acc)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px}
+nav>ul>li{position:relative}
+nav a,nav button{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:500;text-decoration:none;background:none;border:0;color:#fff;cursor:pointer;border-radius:6px}
+nav a:hover,nav button:hover{background:#ffffff1a}
+.drop{display:none;position:absolute;top:100%;left:0;background:#fff;color:#12242b;border-radius:10px;padding:8px;width:290px;box-shadow:0 18px 40px #0005;flex-direction:column}
+.drop a{color:#12242b}.drop a:hover{background:#eef4f5}
+li.open .drop{display:flex}
+#lang{min-height:44px;min-width:48px;padding:0 12px;background:none;color:#fff;border:1px solid #ffffff55;border-radius:6px;font:700 14px Archivo,sans-serif;cursor:pointer}#lang:hover{background:#ffffff1a}
+#mbtn{display:none;min-height:44px;padding:0 14px;background:none;color:#fff;border-radius:6px;font:500 15px Archivo,sans-serif;cursor:pointer}
+@media(max-width:860px){header .wrap{gap:8px}.logo{font-size:16px}#mbtn{display:flex;align-items:center;border:1px solid #ffffff55}nav{flex-basis:100%;display:none;padding-bottom:12px}nav.show{display:block}nav ul{flex-direction:column}.drop{position:static;width:auto;box-shadow:none;background:#ffffff12}.drop a{color:#fff}.drop a:hover{background:#ffffff1a}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#ana"><b class="nm">Bozkurt Ramazan Şahin</b><span>.</span></a>
+  <button id="lang" aria-label="Dil / Language">EN</button>
+  <button id="mbtn" aria-expanded="false" aria-controls="nav" data-t="menu">Menü</button>
+  <nav id="nav" aria-label="Ana menü">
+   <ul>
+    <li><a href="#ana" data-t="home">Ana sayfa</a></li>
+    <li id="pli" hidden><button id="pbtn" aria-expanded="false" aria-haspopup="true"><span data-t="projects">Projeler</span> ▾</button><div class="drop" id="pdrop"></div></li>
+    <li id="nblog" hidden><a href="#blog">Blog</a></li>
+    <li id="nab" hidden><a href="#hakkinda" data-t="about">Hakkında</a></li>
+    <li id="nct" hidden><a href="#iletisim" data-t="contact">İletişim</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="home">
+<style>
+#ana{background:var(--deep);color:#fff;padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .txt{padding-bottom:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+.hero h1 small{display:block;font-size:.45em;font-weight:500;color:#cfe1e6;margin-top:.5em;line-height:1.25}
+.hero p{color:#cfe1e6;max-width:56ch;white-space:pre-line}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Archivo,sans-serif;text-decoration:none;background:var(--acc);color:#fff;border:0;cursor:pointer}
+.btn.o{background:none;border:2px solid #ffffff66}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+</style>
+<section id="ana" class="band">
+ <div class="wrap hero">
+  <div class="txt">
+   <h1><span class="nm">Bozkurt Ramazan Şahin</span><small id="tag"></small></h1>
+   <p id="bio"></p>
+   <div class="btns"><a class="btn" href="#blog" id="bblog" hidden>Blog</a><a class="btn o" href="#iletisim" id="bct" hidden data-t="contact">İletişim</a></div>
+  </div>
+  <svg viewBox="0 0 600 440" role="img" aria-label="Akşam saatinde şehir silüeti">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174e60"/><stop offset="1" stop-color="#2a7184"/></linearGradient>
+    <radialGradient id="hot"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".7"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm"><stop offset="0" stop-color="#ffc24a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc24a" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="600" height="440" rx="18" fill="url(#sky)"/>
+   <circle cx="470" cy="80" r="30" fill="#f4efe0"/><circle cx="482" cy="72" r="28" fill="#235f72"/>
+   <g fill="#3a8597" opacity=".55"><rect x="20" y="200" width="60" height="240"/><rect x="95" y="160" width="45" height="280"/><rect x="230" y="140" width="55" height="300"/><rect x="360" y="180" width="70" height="260"/><rect x="500" y="150" width="60" height="290"/></g>
+   <g fill="#0f3b4a"><rect x="0" y="260" width="90" height="180"/><rect x="80" y="220" width="70" height="220"/><rect x="150" y="280" width="60" height="160"/><rect x="200" y="190" width="80" height="250"/><path d="M200 190 L240 150 L280 190Z"/><rect x="290" y="250" width="70" height="190"/><rect x="355" y="210" width="85" height="230"/><rect x="445" y="270" width="55" height="170"/><rect x="495" y="200" width="105" height="240"/></g>
+   <rect y="360" width="600" height="80" fill="#0b2b36"/>
+   <g fill="#ffd77a" opacity=".85" id="wins"></g>
+   <circle cx="250" cy="310" r="90" fill="url(#hot)"/><circle cx="460" cy="330" r="70" fill="url(#warm)"/><circle cx="90" cy="320" r="55" fill="url(#warm)"/>
+  </svg>
+ </div>
+</section>
+
+<style>
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.slide{flex:0 0 min(420px,86%);scroll-snap-align:start;background:var(--pan);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.lab{font-size:13px;font-weight:700;color:var(--acc)}
+.slide p{margin:0;color:var(--mut)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arr{display:flex;gap:8px}.arr button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="one" hidden aria-label="Son yazılar">
+ <div class="wrap">
+  <div class="shead"><h2 data-t="high">Öne çıkanlar</h2><div class="arr"><button id="prev" aria-label="Önceki">‹</button><button id="next" aria-label="Sonraki">›</button></div></div>
+  <div class="slider" id="slider" tabindex="0"></div>
+ </div>
+</section>
+
+<style>
+#projeler{background:var(--pan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+.card{background:var(--bg);border-radius:14px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;scroll-margin-top:80px}
+.card p{margin:0;color:var(--mut);font-size:16px}
+.card .yr{font:500 13px Archivo,sans-serif;color:var(--mut);margin-top:auto;padding-top:8px}
+</style>
+<section id="projeler" class="band" hidden>
+ <div class="wrap">
+  <h2 data-t="projects">Projeler</h2>
+  <div class="grid" id="pgrid"></div>
+ </div>
+</section>
+
+<style>
+.post{border-radius:14px;overflow:hidden;background:var(--pan);display:flex;flex-direction:column;text-decoration:none}
+.post .th{height:140px;background-size:cover;background-position:center}
+.post div.b{padding:20px;display:flex;flex-direction:column;gap:6px}
+.post p{margin:0;color:var(--mut);font-size:16px}
+.post .d{font:500 13px Archivo,sans-serif;color:var(--mut)}
+.post .more{font:700 15px Archivo,sans-serif;color:var(--acc)}
+</style>
+<section id="blog" class="band" hidden>
+ <div class="wrap">
+  <h2>Blog</h2>
+  <div class="grid" id="posts"></div>
+ </div>
+</section>
+
+<style>
+#hakkinda{background:var(--pan)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+#abt{white-space:pre-line;margin:0 0 14px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--acc)}
+.tl li{padding:0 0 18px 20px;position:relative}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl b{font-family:Archivo,sans-serif;display:block}
+.tl span{color:var(--mut);font-size:16px}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="hakkinda" class="band" hidden>
+ <div class="wrap ab">
+  <div id="abw"><h2 data-t="about">Hakkında</h2><p id="abt"></p></div>
+  <div id="tlw"><h3 data-t="cv">Özgeçmiş</h3><ul class="tl" id="tl"></ul></div>
+ </div>
+</section>
+</main>
+
+<style>
+#yazi{max-width:760px;margin:0 auto}
+#yazi .back{font:700 15px Archivo,sans-serif;color:var(--acc);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+#yazi h1{font-size:clamp(32px,5vw,48px);margin-top:12px}
+#yazi .d{font:500 14px Archivo,sans-serif;color:var(--mut)}
+#yazi .cov{width:100%;border-radius:14px;margin:20px 0}
+#yazi .body{font-size:18px}
+#yazi .body img{border-radius:10px}
+#yazi .body blockquote{margin:1em 0;padding-left:18px;border-left:3px solid var(--acc);color:var(--mut)}
+#yazi .body pre{overflow-x:auto;background:var(--pan);padding:14px;border-radius:8px}
+</style>
+<article id="yazi" class="band" hidden></article>
+
+<style>
+footer{background:var(--deep2);color:#cfe1e6}
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px}
+footer h3{color:#fff}
+footer a{display:block;padding:6px 0;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+.copy{border-top:1px solid #ffffff22;margin-top:32px;padding-top:18px;font:500 14px Archivo,sans-serif;color:#9fc0c9}
+</style>
+<footer id="iletisim" class="band">
+ <div class="wrap">
+  <div class="ft">
+   <div id="ctw" hidden><h3 data-t="contact">İletişim</h3><a id="em" hidden></a><p id="ins" hidden></p></div>
+   <div id="lnw" hidden><h3 data-t="links">Bağlantılar</h3><div id="lnk"></div></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> <span class="nm">Bozkurt Ramazan Şahin</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^(https?:|mailto:|\/|#)/i.test(String(u||'').trim())?String(u).trim():'#';
+const COL={teal:'#0f3b4a',coral:'#ff5a3c',sea:'#2a7184',mustard:'#c9921b'};
+const AY={tr:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const T={tr:{menu:'Menü',home:'Ana sayfa',projects:'Projeler',about:'Hakkında',contact:'İletişim',high:'Öne çıkanlar',cv:'Özgeçmiş',links:'Bağlantılar',read:'Yazıyı oku →',more:'Devamı →',all:'← Tüm yazılar',sw:'EN'},en:{menu:'Menu',home:'Home',projects:'Projects',about:'About',contact:'Contact',high:'Highlights',cv:'Education',links:'Links',read:'Read post →',more:'Read more →',all:'← All posts',sw:'TR'}};
+let L='tr';try{L=localStorage.getItem('dil')||(/^tr/i.test(navigator.language||'tr')?'tr':'en')}catch(e){}
+if(!T[L])L='tr';
+const t=k=>T[L][k];
+const f=(o,k)=>L=='en'&&o&&o[k+'_en']?o[k+'_en']:(o?o[k]:'')||'';
+const tarih=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?`${+m[3]} ${AY[L][m[2]-1]} ${m[1]}`:esc(d)};
+let S={},P=[];
+
+const show=(sel,on)=>{$(sel).hidden=!on};
+
+function render(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('#lang').textContent=t('sw');
+ const nm=S.name||'Bozkurt Ramazan Şahin';
+ document.querySelectorAll('.nm').forEach(e=>e.textContent=nm);
+ $('#tag').textContent=f(S,'tagline');
+ $('#bio').textContent=f(S,'bio');
+ const pr=S.projects||[];
+ show('#projeler',pr.length);show('#pli',pr.length);
+ $('#pgrid').innerHTML=pr.map((p,i)=>`<article class="card" id="p-${i}"><h3>${esc(f(p,'title'))}</h3><p>${esc(f(p,'summary'))}</p>${p.years?`<div class="yr">${esc(p.years)}</div>`:''}</article>`).join('');
+ $('#pdrop').innerHTML=pr.map((p,i)=>`<a href="#p-${i}">${esc(f(p,'title'))}</a>`).join('');
+ show('#blog',P.length);show('#nblog',P.length);show('#bblog',P.length);
+ const th=p=>p.cover?`background-image:url('${esc(safeUrl(p.cover))}')`:`background:linear-gradient(135deg,${COL[p.color]||COL.teal},${COL[p.color]||COL.teal}aa)`;
+ $('#posts').innerHTML=P.map(p=>`<a class="post" href="#yazi-${esc(p.slug)}"><div class="th" style="${th(p)}"></div><div class="b"><span class="d">${tarih(p.date)}</span><h3>${esc(f(p,'title'))}</h3><p>${esc(f(p,'summary'))}</p><span class="more">${t('read')}</span></div></a>`).join('');
+ const top=P.slice(0,3);show('#one',top.length>1);
+ $('#slider').innerHTML=top.map(p=>`<article class="slide"><span class="lab">${tarih(p.date)}</span><h3>${esc(f(p,'title'))}</h3><p>${esc(f(p,'summary'))}</p><a href="#yazi-${esc(p.slug)}">${t('more')}</a></article>`).join('');
+ const tl=S.timeline||[];
+ const ab=f(S,'about');$('#abt').textContent=ab;show('#abw',ab);show('#tlw',tl.length);
+ show('#hakkinda',ab||tl.length);show('#nab',ab||tl.length);
+ $('#tl').innerHTML=tl.map(x=>`<li><b>${esc(f(x,'title'))}</b><span>${esc(f(x,'years'))}</span></li>`).join('');
+ const em=$('#em');if(S.email){em.hidden=false;em.textContent=S.email;em.href='mailto:'+S.email}
+ const ins=$('#ins');if(S.institution){ins.hidden=false;ins.textContent=S.institution}
+ show('#bct',S.email||S.institution);show('#ctw',S.email||S.institution);show('#nct',S.email||S.institution||(S.links||[]).some(l=>l.url));
+ const ln=(S.links||[]).filter(l=>l.url);show('#lnw',ln.length);
+ $('#lnk').innerHTML=ln.map(l=>`<a href="${esc(safeUrl(l.url))}" rel="noopener" target="_blank">${esc(f(l,'label')||l.url)}</a>`).join('');
+ route();
+}
+
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ const p=h.startsWith('yazi-')&&P.find(x=>x.slug===h.slice(5));
+ const y=$('#yazi');
+ if(p){
+  $('#home').hidden=true;y.hidden=false;
+  y.innerHTML=`<a class="back" href="#blog">${t('all')}</a><h1>${esc(f(p,'title'))}</h1><div class="d">${tarih(p.date)}</div>${p.cover?`<img class="cov" src="${esc(safeUrl(p.cover))}" alt="">`:''}<div class="body">${L=='en'&&p.html_en?p.html_en:p.html}</div>`;
+  document.title=f(p,'title')+' · '+(S.name||'');window.scrollTo(0,0);
+ }else{
+  $('#home').hidden=false;y.hidden=true;document.title=S.name||'Bozkurt Ramazan Şahin';
+ }
+}
+addEventListener('hashchange',route);
+$('#lang').onclick=()=>{L=L=='tr'?'en':'tr';try{localStorage.setItem('dil',L)}catch(e){}render()};
+
+Promise.all([fetch('/data/site.json').then(r=>r.json()).catch(()=>({})),fetch('/data/posts.json').then(r=>r.json()).catch(()=>[])]).then(([s,p])=>{S=s||{};P=Array.isArray(p)?p:[];render()});
+
+$('#yr').textContent=new Date().getFullYear();
+const sl=$('#slider'),mv=d=>sl.firstElementChild&&sl.scrollBy({left:d*(sl.firstElementChild.offsetWidth+18),behavior:'smooth'});
+$('#prev').onclick=()=>mv(-1);$('#next').onclick=()=>mv(1);
+sl.addEventListener('keydown',e=>{if(e.key=='ArrowRight')mv(1);if(e.key=='ArrowLeft')mv(-1)});
+const li=$('#pli'),pb=$('#pbtn');
+pb.onclick=e=>{e.stopPropagation();const o=li.classList.toggle('open');pb.setAttribute('aria-expanded',o)};
+document.addEventListener('click',()=>{li.classList.remove('open');pb.setAttribute('aria-expanded',false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){li.classList.remove('open');pb.setAttribute('aria-expanded',false)}});
+const nv=$('#nav'),mb=$('#mbtn');
+mb.onclick=()=>{const o=nv.classList.toggle('show');mb.setAttribute('aria-expanded',o)};
+nv.addEventListener('click',e=>{if(e.target.matches('a')){nv.classList.remove('show');li.classList.remove('open')}});
+let h='';[[10,270,80],[88,230,62],[210,200,70],[300,260,60],[365,220,75],[505,210,95]].forEach(([x,y,wd])=>{for(let r=0;r<5;r++)for(let c=0;c<Math.floor(wd/18);c++)if((r*7+c*3+x)%4)h+=`<rect x="${x+c*18}" y="${y+r*24}" width="8" height="12"/>`});$('#wins').innerHTML=h;
+}
+</script>
+</body>
+</html>

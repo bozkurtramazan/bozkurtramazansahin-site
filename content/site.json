@@ -1,0 +1,27 @@
+{
+  "name": "Bozkurt Ramazan Şahin",
+  "tagline": "Suç istihbaratı – Kamu yönetimi – Kamu güvenliği",
+  "tagline_en": "Crime intelligence – Public administration – Public security",
+  "bio": "Polis Akademisi'nde istihbarat araştırmaları alanında yüksek lisans yapıyorum. Lisans eğitimimi Bilkent Üniversitesi Siyaset Bilimi ve Kamu Yönetimi bölümünde tamamladım.",
+  "bio_en": "I am a master's student in intelligence studies at the Turkish National Police Academy. I completed my bachelor's degree in Political Science and Public Administration at Bilkent University.",
+  "about": "",
+  "about_en": "",
+  "email": "",
+  "institution": "",
+  "links": [],
+  "projects": [],
+  "timeline": [
+    {
+      "years": "Devam ediyor",
+      "years_en": "Ongoing",
+      "title": "Yüksek lisans, İstihbarat Araştırmaları – Polis Akademisi",
+      "title_en": "Master's, Intelligence Studies – Turkish National Police Academy"
+    },
+    {
+      "years": "Mezun",
+      "years_en": "Graduated",
+      "title": "Lisans, Siyaset Bilimi ve Kamu Yönetimi – Bilkent Üniversitesi",
+      "title_en": "Bachelor's, Political Science and Public Administration – Bilkent University"
+    }
+  ]
+}
