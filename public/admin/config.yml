@@ -2,7 +2,7 @@
 # GITHUB-KULLANICI-ADI kısmını kendi GitHub kullanıcı adınızla değiştirin.
 backend:
   name: github
-  repo: GITHUB-KULLANICI-ADI/bozkurtramazansahin-site
+  repo: bozkurtramazan/bozkurtramazansahin-site
   branch: main
   commit_messages:
     create: "Yeni {{collection}}: {{slug}}"
