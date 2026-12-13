@@ -115,6 +115,7 @@ li.open .drop{display:flex}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
 .card{background:var(--bg);border-radius:14px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;scroll-margin-top:80px}
 .card p{margin:0;color:var(--mut);font-size:16px}
+.card .more{font:700 15px Archivo,sans-serif;color:var(--acc);text-decoration:none;margin-top:6px}
 .card .yr{font:500 13px Archivo,sans-serif;color:var(--mut);margin-top:auto;padding-top:8px}
 </style>
 <section id="projeler" class="band" hidden>
@@ -195,7 +196,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^(https?:|mailto:|\/|#)/i.test(String(u||'').trim())?String(u).trim():'#';
 const COL={teal:'#0f3b4a',coral:'#ff5a3c',sea:'#2a7184',mustard:'#c9921b'};
 const AY={tr:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
-const T={tr:{menu:'Menü',home:'Ana sayfa',projects:'Projeler',about:'Hakkında',contact:'İletişim',high:'Öne çıkanlar',cv:'Özgeçmiş',links:'Bağlantılar',read:'Yazıyı oku →',more:'Devamı →',all:'← Tüm yazılar',sw:'EN'},en:{menu:'Menu',home:'Home',projects:'Projects',about:'About',contact:'Contact',high:'Highlights',cv:'Education',links:'Links',read:'Read post →',more:'Read more →',all:'← All posts',sw:'TR'}};
+const T={tr:{menu:'Menü',home:'Ana sayfa',projects:'Projeler',about:'Hakkında',contact:'İletişim',high:'Öne çıkanlar',cv:'Özgeçmiş',links:'Bağlantılar',read:'Yazıyı oku →',open:'Çalışmayı incele →',more:'Devamı →',all:'← Tüm yazılar',sw:'EN'},en:{menu:'Menu',home:'Home',projects:'Projects',about:'About',contact:'Contact',high:'Highlights',cv:'Education',links:'Links',read:'Read post →',open:'View the study (Turkish) →',more:'Read more →',all:'← All posts',sw:'TR'}};
 let L='tr';try{L=localStorage.getItem('dil')||(/^tr/i.test(navigator.language||'tr')?'tr':'en')}catch(e){}
 if(!T[L])L='tr';
 const t=k=>T[L][k];
@@ -215,7 +216,7 @@ function render(){
  $('#bio').textContent=f(S,'bio');
  const pr=S.projects||[];
  show('#projeler',pr.length);show('#pli',pr.length);
- $('#pgrid').innerHTML=pr.map((p,i)=>`<article class="card" id="p-${i}"><h3>${esc(f(p,'title'))}</h3><p>${esc(f(p,'summary'))}</p>${p.years?`<div class="yr">${esc(p.years)}</div>`:''}</article>`).join('');
+ $('#pgrid').innerHTML=pr.map((p,i)=>`<article class="card" id="p-${i}"><h3>${esc(f(p,'title'))}</h3><p>${esc(f(p,'summary'))}</p>${p.url?`<a class="more" href="${esc(safeUrl(p.url))}">${t('open')}</a>`:''}${p.years?`<div class="yr">${esc(f(p,'years'))}</div>`:''}</article>`).join('');
  $('#pdrop').innerHTML=pr.map((p,i)=>`<a href="#p-${i}">${esc(f(p,'title'))}</a>`).join('');
  show('#blog',P.length);show('#nblog',P.length);show('#bblog',P.length);
  const th=p=>p.cover?`background-image:url('${esc(safeUrl(p.cover))}')`:`background:linear-gradient(135deg,${COL[p.color]||COL.teal},${COL[p.color]||COL.teal}aa)`;

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katılımcı Yönetim Modeli · Simülasyon</title>
+<meta name="claude:search" content="Katılımcı Yönetim Modeli ve Açık Kabine önerisini deneyen bir simülasyon. Kullanıcı örnek cumhurbaşkanı adaylarına Evet ya da Hayır oyu verir, puanlar Wilson alt sınırı, erişim ve temsili panelle anında hesaplanır, ay kapatılıp üç ayda bir eleme turu simüle edilir. Açık Kabine bakanlık grupları ve bakan performans panosu da gösterilir. Oylama uygulaması, katılımcı demokrasi prototipi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F1EA,#0F1E35);--card:light-dark(#FFFFFF,#182C4B);--card2:light-dark(#ECE7DC,#13253F);--line:light-dark(#D6D9DF,#2A4166);--ink:light-dark(#10213A,#F5F1E8);--sub:light-dark(#3E4D63,#C3CDDC);--mut:light-dark(#5B6B82,#9FB0C8);--acc:light-dark(#C86A00,#F2A33A);--acc-ink:light-dark(#FFFFFF,#10213A);--teal:light-dark(#0F7D6C,#5CC8B5);--coral:light-dark(#B23A2B,#F5A89D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<style>
+header.top{padding:20px 18px 8px;display:flex;flex-direction:column;gap:4px}
+.kick{font:700 12px/1.2 "Space Grotesk",sans-serif;letter-spacing:.06em;color:var(--acc)}
+header.top h1{font-size:28px;line-height:1.1}
+header.top p{margin:0;color:var(--sub);font-size:15px}
+main{flex:1;padding:8px 18px 96px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.row{display:flex;align-items:center;gap:12px}
+.small{font-size:13px;color:var(--sub)}.tiny{font-size:12px;color:var(--mut)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:700;padding:0 16px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.new{background:var(--teal);color:var(--bg)}.chip.out{color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card2);border-top:1px solid var(--line);padding:4px 8px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs div{display:flex;width:100%;max-width:480px}
+nav.tabs button{flex:1;min-height:52px;border:0;background:none;color:var(--mut);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav.tabs button[aria-current=page]{color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+<header class="top">
+<a href="../" style="font:600 14px Inter,sans-serif;color:var(--sub);text-decoration:none;min-height:36px;display:inline-flex;align-items:center">← Çalışmaya dön</a>
+<div class="kick" id="kick">SİMÜLASYON · CUMHURBAŞKANI ADAYI</div>
+<h1 id="ttl">Oylama</h1>
+<p id="sub">Her aday için Evet ya da Hayır de. Puanlar anında hesaplanır.</p>
+</header>
+<main>
+<section class="view" id="v-aday">
+<div class="card" style="display:flex;flex-direction:column;gap:8px">
+<div class="row" style="justify-content:space-between"><span class="small">Ay</span><b id="ayAdi">1. ay</b></div>
+<div class="row" style="justify-content:space-between"><span class="small">Oy verdiğin aday</span><b id="oySay">0 / 10</b></div>
+<div class="bar" aria-hidden="true"><i id="oyBar" style="width:0%"></i></div>
+<div class="tiny" id="elemeNot">Eleme üç ayda bir yapılır.</div>
+</div>
+<div id="adayList" style="display:flex;flex-direction:column;gap:10px;margin-top:14px"></div>
+<p class="tiny">Bu bir simülasyondur: adaylar ve oylar uydurmadır. Verdiğin oy yalnızca bu cihazda saklanır, hiçbir yere gönderilmez.</p>
+</section>
+<section class="view" id="v-sira" hidden>
+<div class="card" style="display:flex;flex-direction:column;gap:10px">
+<div class="small" id="siraBilgi"></div>
+<div class="row" style="flex-wrap:wrap"><button class="btn pri" id="ayKapat" type="button">Ayı kapat</button><button class="btn" id="sifirla" type="button">Baştan başla</button></div>
+<div class="tiny">Ayı kapatınca bu ayın puanı birikimli puana eklenir (λ = 0,5). Her üçüncü ay en düşük 3 aday elenir, yerine 3 yeni aday gelir.</div>
+</div>
+<div id="olay" class="card" hidden style="margin-top:14px;border-color:var(--acc)" role="status"></div>
+<div id="siraList" style="display:flex;flex-direction:column;gap:6px;margin-top:14px"></div>
+<p class="tiny">Puan: yarısı X oyu (kabul × erişim, geometrik ortalama), yarısı 2.000 kişilik temsili panel. Bir adaya dokun, hesabını gör.</p>
+</section>
+<section class="view" id="v-kabine" hidden>
+<div role="group" aria-label="Bakanlık grubu" id="gruplar" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div>
+<div class="small" id="grupDurum" style="color:var(--teal);font-weight:600;margin-top:12px"></div>
+<div id="bakanlik" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+<div class="card" style="margin-top:14px"><b>Puanlama</b><p class="small" style="margin:4px 0 0">Bakan adayının puanı: %70 halk (X + panel), %30 bağımsız uzman kurulu. Cumhurbaşkanı adayı, her bakanlığa ilk üç aday arasından birini atar.</p></div>
+</section>
+<section class="view" id="v-pano" hidden>
+<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="tiny" style="font-weight:700">ORTAK HEDEFLER · 2 / 7</div><div id="hedefler" style="display:flex;flex-direction:column;gap:12px"></div></div>
+<div id="bakanlar" style="display:flex;flex-direction:column;gap:6px;margin-top:14px"></div>
+<p class="tiny">Örnek veri. Puan: %40 kendi göstergeleri, %40 ortak hedefler, %20 halk ve panel. İki dönem üst üste sonuncu olan bakan için cumhurbaşkanı ya değiştirir ya gerekçe açıklar.</p>
+</section>
+</main>
+<div id="detay" role="dialog" aria-modal="true" aria-labelledby="dAd" hidden style="position:fixed;inset:0;background:rgba(5,12,24,.6);display:flex;align-items:flex-end;justify-content:center;z-index:5">
+<div class="card" style="width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto">
+<div class="row" style="justify-content:space-between"><h2 id="dAd" style="font-size:22px">Aday</h2><button class="btn" id="dKapat" type="button" aria-label="Kapat">Kapat</button></div>
+<div style="aspect-ratio:16/9;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px">5 dakikalık video</div>
+<div id="dHedef" class="small"></div>
+<b>Bu kişi Cumhurbaşkanı adayı olsun mu?</b>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><button class="btn" id="dEvet" type="button">Evet</button><button class="btn" id="dHayir" type="button">Hayır</button></div>
+<div id="dHesap" class="tiny"></div>
+</div>
+</div>
+<nav class="tabs" aria-label="Ana menü"><div>
+<button type="button" data-v="aday" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="7.5" r="3.5"/><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/></svg>Adaylar</button>
+<button type="button" data-v="sira"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Sıralama</button>
+<button type="button" data-v="kabine"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9.5 21V10M14.5 21V10M2 10l10-6 10 6z"/></svg>Kabine</button>
+<button type="button" data-v="pano"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Pano</button>
+</div></nav>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=3)=>x==null?'—':x.toFixed(d).replace('.',',');
+const Z=1.96,LAMBDA=0.5,W_PANEL=0.5,PANEL=2000,MIN_N=1000;
+const KEY='kym-app-v1';
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const normal=r=>Math.sqrt(-2*Math.log(r()||1e-9))*Math.cos(2*Math.PI*r());
+function wilson(E,n){if(n<=0)return 0;const p=E/n,z2=Z*Z;return(p+z2/(2*n)-Z*Math.sqrt(p*(1-p)/n+z2/(4*n*n)))/(1+z2/n)}
+const HEDEF=['Gençler için iş ve staj garantisi','Enflasyonu kalıcı olarak düşürmek','Yargıda hızlı ve bağımsız karar','Depreme dayanıklı şehirler','Eğitimde fırsat eşitliği','Sağlıkta randevu bekleme süresini kısaltmak','Vergide adalet','Tarımda üretici geliri','Temiz enerjiye geçiş','Kamu harcamalarında şeffaflık','Yerel yönetimlere daha fazla yetki','Bilim ve teknolojiye yatırım'];
+let st;
+function fresh(){const r=rng(20261213);const c=[];for(let i=0;i<10;i++)c.push(mk(i,r,false));return{seed:20261213,ay:1,next:10,c,votes:{},log:[]}}
+function mk(i,r,yeni){return{id:i,ad:'Aday '+String.fromCharCode(65+(i%26))+(i>=26?Math.floor(i/26):''),hedef:HEDEF[i%HEDEF.length],a:0.35+0.4*r(),reach:Math.exp(0.8*normal(r)),bias:0.08*normal(r),S:null,yeni,turlar:0,E:0,H:0,Ep:0}}
+function oyla(){const r=rng(st.seed+st.ay*7919);const mean=20000;const sum=st.c.reduce((s,c)=>s+c.reach,0)/st.c.length;for(const c of st.c){const n=Math.max(0,Math.round(c.reach/sum*mean*(0.8+0.4*r())));const x=Math.min(.98,Math.max(.02,c.a+c.bias+0.02*normal(r)));c.E=Math.round(n*x);c.H=n-c.E;c.Ep=Math.round(PANEL*Math.min(.99,Math.max(.01,c.a+0.011*normal(r))))}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.c&&s.c.length)return s}catch(e){}const s=fresh();st=s;oyla();return s}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+st=load();
+function puan(){const rows=st.c.map(c=>{const v=st.votes[c.id];const E=c.E+(v==='evet'?1:0),H=c.H+(v==='hayir'?1:0),n=E+H;return{c,E,H,n}});const Emax=Math.max(...rows.map(r=>r.E),1);for(const r of rows){r.W=wilson(r.E,r.n);r.R=Math.log1p(r.E)/Math.log1p(Emax);r.Wp=wilson(r.c.Ep,PANEL);r.P=(1-W_PANEL)*Math.sqrt(r.W*r.R)+W_PANEL*r.Wp;r.S=r.c.S==null?r.P:LAMBDA*r.c.S+(1-LAMBDA)*r.P;r.gecersiz=r.n<MIN_N}
+rows.sort((a,b)=>(a.gecersiz-b.gecersiz)||(Math.abs(b.S-a.S)<0.001?b.E-a.E:b.S-a.S));return rows}
+const elemeAyi=()=>st.ay%3===0;
+const korunur=c=>c.yeni&&c.turlar===0;
+function elenecek(rows){return elemeAyi()?new Set(rows.filter(r=>!korunur(r.c)).slice(-3).map(r=>r.c.id)):new Set()}
+function renderAday(){const n=Object.keys(st.votes).length;$('ayAdi').textContent=st.ay+'. ay'+(elemeAyi()?' · eleme ayı':'');$('oySay').textContent=n+' / '+st.c.length;$('oyBar').style.width=(n/st.c.length*100)+'%';$('elemeNot').textContent=elemeAyi()?'Bu ay sonunda eleme var: en düşük puanlı 3 aday elenecek.':'Sonraki eleme turu '+(3-st.ay%3)+' ay sonra. Eleme üç ayda bir yapılır.';
+$('adayList').innerHTML=st.c.map(c=>{const v=st.votes[c.id];const b=v?`<span class="chip" style="color:${v==='evet'?'var(--teal)':'var(--coral)'};box-shadow:inset 0 0 0 1px currentColor">${v==='evet'?'Evet dedin':'Hayır dedin'}</span>`:'<span class="chip" style="background:var(--acc);color:var(--acc-ink);padding:6px 12px;font-size:13px">Oy ver</span>';return`<button type="button" class="card row" data-id="${c.id}" style="text-align:left;width:100%"><span aria-hidden="true" style="flex:0 0 44px;height:44px;border-radius:22px;background:var(--card2);display:flex;align-items:center;justify-content:center;font:700 16px 'Space Grotesk',sans-serif;color:var(--acc)">${esc(c.ad.slice(5))}</span><span style="flex:1;display:flex;flex-direction:column"><b>${esc(c.ad)} ${c.yeni?'<span class="chip new">Yeni</span>':''}</b><span class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.hedef)}</span></span>${b}</button>`}).join('')}
+function renderSira(){const rows=puan();$('siraBilgi').innerHTML=`<b>${st.ay}. ay</b> · ${elemeAyi()?'Bu ay eleme ayı. Ayı kapatınca alttaki 3 aday elenir.':'Sonraki eleme '+(3-st.ay%3)+' ay sonra.'}`;
+const ele=elenecek(rows);let ilk=true;
+$('siraList').innerHTML=rows.map((r,i)=>{const out=ele.has(r.c.id);const bas=out&&ilk;if(out)ilk=false;const w=Math.max(2,Math.round(r.S*100));return`${bas?'<div class="tiny" style="color:var(--coral);font-weight:700;text-align:center;margin-top:4px">Elenme bölgesi</div>':''}<button type="button" class="card row" data-id="${r.c.id}" style="padding:8px 12px;width:100%;text-align:left;background:${out?'var(--card2)':'var(--card)'}"><span class="num" style="flex:0 0 24px;color:var(--sub)">${i+1}</span><span style="flex:1;display:flex;flex-direction:column;gap:5px"><span class="row" style="gap:6px"><b style="font-size:14px">${esc(r.c.ad)}</b>${r.c.yeni&&r.c.turlar===0?'<span class="chip new">Yeni</span>':''}${r.gecersiz?'<span class="chip out">Az oy</span>':''}</span><span class="bar" aria-hidden="true"><i style="width:${w}%;background:${out?'var(--coral)':'var(--acc)'}"></i></span></span><span class="num" style="font-size:15px">${r.gecersiz?'—':fmt(r.S)}</span></button>`}).join('')}
+let acik=null;
+function ac(id){acik=id;const r=puan().find(x=>x.c.id===id);const c=r.c;$('dAd').textContent=c.ad;$('dHedef').textContent='Hedefi: '+c.hedef;const v=st.votes[id];$('dEvet').className='btn'+(v==='evet'?' pri':'');$('dHayir').className='btn';$('dHayir').style.cssText=v==='hayir'?'background:var(--coral);border-color:var(--coral);color:var(--bg)':'';
+$('dHesap').innerHTML=`Bu ay X: ${r.E.toLocaleString('tr-TR')} Evet, ${r.H.toLocaleString('tr-TR')} Hayır. Kabul W = ${fmt(r.W)}, erişim R = ${fmt(r.R)}, panel = ${fmt(r.Wp)}.<br>Bu ayın puanı P = ${fmt(r.P)} · birikimli S = ${fmt(r.S)}${c.S==null?' (ilk ayı, S = P)':''}.`;
+$('detay').hidden=false;$('dKapat').focus()}
+function kapat(){$('detay').hidden=true;acik=null}
+function oy(v){if(acik==null)return;st.votes[acik]=st.votes[acik]===v?undefined:v;if(!st.votes[acik])delete st.votes[acik];save();const id=acik;all();ac(id)}
+function ayKapat(){const rows=puan();let msg='';const ele=elenecek(rows);for(const r of rows){r.c.S=r.S;r.c.turlar++}
+if(elemeAyi()){const el=rows.filter(r=>ele.has(r.c.id)).map(r=>r.c);const r=rng(st.seed+st.ay*31);st.c=st.c.filter(c=>!el.includes(c));const yeni=[];for(let k=0;k<3;k++){const c=mk(st.next++,r,true);st.c.push(c);yeni.push(c)}msg=`<b>${st.ay}. ay eleme turu:</b> ${el.map(c=>esc(c.ad)).join(', ')} elendi. Yeni adaylar: ${yeni.map(c=>esc(c.ad)).join(', ')}.`}
+else msg=`<b>${st.ay}. ay kapandı.</b> Puanlar birikimli puana eklendi.`;
+for(const c of st.c)if(c.turlar>0)c.yeni=false;st.ay++;st.votes={};oyla();save();all();$('olay').innerHTML=msg;$('olay').hidden=false}
+const GR={Ekonomi:[['Hazine ve Maliye','Ticaret','Sanayi ve Teknoloji','Enerji ve Tabii Kaynaklar'],'Oylama açık · kapanmasına 6 gün'],Toplum:[['Sağlık','Millî Eğitim','Aile ve Sosyal Hizmetler','Çalışma ve Sosyal Güvenlik'],'Sıradaki oylama: 2. ay'],Devlet:[['Adalet','İçişleri','Dışişleri','Millî Savunma'],'Sıradaki oylama: 3. ay'],'Yaşam':[['Çevre, Şehircilik ve İklim Değişikliği','Tarım ve Orman','Ulaştırma ve Altyapı','Kültür ve Turizm','Gençlik ve Spor'],'Sıradaki oylama: 4. ay']};
+let grup='Ekonomi';
+function renderKabine(){$('gruplar').innerHTML=Object.keys(GR).map(k=>`<button type="button" class="btn${k===grup?' pri':''}" data-g="${k}" aria-pressed="${k===grup}" style="padding:0 4px;font-size:13px">${k}</button>`).join('');$('grupDurum').textContent=GR[grup][1];$('bakanlik').innerHTML=GR[grup][0].map(n=>`<div class="card row" style="padding:10px 12px"><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">${esc(n)}</b><span class="small">10 aday · halk %70, uzman %30</span></span></div>`).join('')}
+function renderPano(){$('hedefler').innerHTML=[['Enflasyonu kalıcı olarak düşürmek','Hazine ve Maliye',40],['Genç işsizliği azaltmak','Çalışma ve Sosyal Güvenlik',25]].map(([g,o,p])=>`<div style="display:flex;flex-direction:column;gap:5px"><div class="row" style="justify-content:space-between"><b style="font-size:14px">${g}</b><b>%${p}</b></div><div class="bar" aria-hidden="true"><i style="width:${p}%;background:var(--teal)"></i></div><span class="tiny">Öncü: ${o}</span></div>`).join('');
+const B=[['Sağlık',.78,.74,.70],['Hazine ve Maliye',.70,.68,.82],['Ticaret',.55,.68,.64],['Millî Eğitim',.62,.58,.66],['Ulaştırma ve Altyapı',.50,.44,.52]].map(([n,g,o,h])=>({n,g,o,h,k:.4*g+.4*o+.2*h})).sort((a,b)=>b.k-a.k);
+$('bakanlar').innerHTML=B.map((b,i)=>{const son=i===B.length-1;return`<div class="card row" style="padding:10px 12px;background:${son?'var(--card2)':'var(--card)'}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="row" style="gap:6px;flex-wrap:wrap"><b style="font-size:14px">${b.n}</b>${son?'<span class="chip out">Son sıra · 2. dönem</span>':''}</span><span class="small">Kendi ${fmt(b.g,2)} · Ortak ${fmt(b.o,2)} · Halk ${fmt(b.h,2)}</span></span><span class="num" style="font-size:18px;color:${son?'var(--coral)':'inherit'}">${fmt(b.k,2)}</span></div>`}).join('')}
+const BASLIK={aday:['SİMÜLASYON · CUMHURBAŞKANI ADAYI','Oylama','Her aday için Evet ya da Hayır de. Puanlar anında hesaplanır.'],sira:['SIRALAMA','Birikimli puanlar','Ayı kapatarak eleme turlarını dene.'],kabine:['AÇIK KABİNE','Bakanları birlikte seçelim','17 bakanlık dört gruba ayrılır, her ay bir grup oylanır.'],pano:['PERFORMANS PANOSU','Bakan puanları','Her bakan hem kendi alanından hem ortak hedeflerden sorumlu.']};
+const GORUNUM=['aday','sira','kabine','pano'];
+function goster(v){if(!GORUNUM.includes(v))v='aday';for(const g of GORUNUM)$('v-'+g).hidden=g!==v;document.querySelectorAll('nav.tabs button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const[k,t,s]=BASLIK[v];$('kick').textContent=k;$('ttl').textContent=t;$('sub').textContent=s;if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
+function all(){renderAday();renderSira();renderKabine();renderPano()}
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){goster(b.dataset.v);window.scrollTo(0,0)}});
+$('adayList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)ac(+b.dataset.id)});
+$('siraList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)ac(+b.dataset.id)});
+$('gruplar').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){grup=b.dataset.g;renderKabine()}});
+$('dKapat').addEventListener('click',kapat);$('detay').addEventListener('click',e=>{if(e.target.id==='detay')kapat()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('detay').hidden)kapat()});
+$('dEvet').addEventListener('click',()=>oy('evet'));$('dHayir').addEventListener('click',()=>oy('hayir'));
+$('ayKapat').addEventListener('click',ayKapat);
+$('sifirla').addEventListener('click',()=>{st=fresh();oyla();save();$('olay').hidden=true;all()});
+window.addEventListener('hashchange',()=>goster(location.hash.slice(1)));
+all();goster(location.hash.slice(1)||'aday');
+}
+</script>
+</body>
+</html>

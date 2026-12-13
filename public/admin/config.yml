@@ -1,5 +1,5 @@
 # Yönetim paneli ayarları (Decap CMS)
-# GITHUB-KULLANICI-ADI kısmını kendi GitHub kullanıcı adınızla değiştirin.
+# GitHub deposu: bozkurtramazan/bozkurtramazansahin-site
 backend:
   name: github
   repo: bozkurtramazan/bozkurtramazansahin-site
@@ -10,8 +10,8 @@ backend:
     delete: "Silindi {{collection}}: {{slug}}"
 
 locale: tr
-site_url: https://bozkurtramazansahin.com
-display_url: https://bozkurtramazansahin.com
+site_url: https://bozkurtramazansahin-site.netlify.app
+display_url: https://bozkurtramazansahin-site.netlify.app
 logo_url: ""
 
 media_folder: public/images
@@ -89,6 +89,8 @@ collections:
               - { name: title_en, label: "Proje adı – İngilizce", widget: string, required: false }
               - { name: summary_en, label: "Kısa açıklama – İngilizce", widget: text, required: false }
               - { name: years, label: "Yıllar (örn. 2024–2026)", widget: string, required: false }
+              - { name: years_en, label: "Yıllar – İngilizce", widget: string, required: false }
+              - { name: url, label: "Bağlantı (isteğe bağlı, örn. /calisma/katilimci-yonetim/)", widget: string, required: false }
           - name: timeline
             label: Özgeçmiş
             label_singular: Özgeçmiş satırı

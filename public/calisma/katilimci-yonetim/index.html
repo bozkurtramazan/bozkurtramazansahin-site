@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katılımcı Yönetim Modeli · Bozkurt Ramazan Şahin</title>
+<meta name="description" content="Karar vericilerin nasıl belirleneceğini, hangi ölçütlerle seçileceğini ve nasıl denetleneceğini ele alan bir yönetim modeli önerisi. Çalışma taslağı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1d24);--ink:light-dark(#12242b,#e8f0f2);--mut:light-dark(#4d5f66,#a3b6bc);--deep:#0f3b4a;--deep2:#0b2b36;--acc:#ff5a3c;--pan:light-dark(#eef4f5,#11303a);--line:light-dark(#d6e2e5,#1f4551)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,button,.lab,th,.meta{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;margin:0 0 .35em;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 .6em;font-weight:800}
+h3{font-size:19px;line-height:1.3;margin:1.4em 0 .4em}
+a{color:inherit}
+p{margin:0 0 1em;max-width:70ch}
+.band{padding-block:clamp(36px,5vw,64px);padding-inline:max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:700}
+math{font-size:1.12em}
+.eq{background:var(--pan);border-radius:12px;padding:16px 18px;margin:10px 0 18px;overflow-x:auto;text-align:center}
+.note{font:500 14px/1.5 Archivo,sans-serif;color:var(--mut)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 13px Archivo,sans-serif;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--deep2);color:#fff;padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;max-width:1240px}
+header a{text-decoration:none;font:700 15px Archivo,sans-serif;display:inline-flex;align-items:center;min-height:44px}
+header .home{margin-right:auto;font-size:17px}header .home span{color:var(--acc)}
+.toc{background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.toc a{flex:none;color:#cfe1e6;text-decoration:none;font:500 14px Archivo,sans-serif;padding:12px 10px;min-height:44px}
+.toc a:hover{color:#fff}
+</style>
+<header><div class="wrap"><a class="home" href="/">Bozkurt Ramazan Şahin<span>.</span></a><a href="/#projeler">← Projeler</a></div></header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-bottom:28px}
+.hero p{color:#cfe1e6}
+.hero .meta{font-size:14px;color:#9fc0c9;margin-bottom:22px}
+.abs{background:#ffffff12;border-radius:14px;padding:20px 22px;margin-top:8px}
+.abs b{font-family:Archivo,sans-serif;color:#fff}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.layer{background:#fff;color:#12242b;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.layer .lab{font-size:13px;font-weight:700;color:var(--acc)}
+.layer b{font-family:Archivo,sans-serif;font-size:18px}
+.layer span{font-size:15px;color:#4d5f66}
+.bind{grid-column:1/-1;background:var(--acc);color:#fff;border-radius:14px;padding:14px 18px;font:600 16px/1.4 Archivo,sans-serif;text-align:center}
+@media(max-width:700px){.layers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero">
+ <div class="wrap">
+  <h1>Katılımcı Yönetim Modeli</h1>
+  <p style="font-size:20px">Karar vericiyi kim seçer, hangi ölçütle seçer ve seçileni kim, nasıl denetler?</p>
+  <div class="meta">Çalışma taslağı · Bozkurt Ramazan Şahin · Aralık 2026</div>
+  <div class="abs">
+   <p><b>Özet.</b> Bu çalışma, yürütmede görev alacak kişilerin belirlenmesinde yurttaş katılımını artırmayı amaçlayan bir yönetim modeli önerir. Model üç katmandan oluşur: cumhurbaşkanı adayının aylık açık oylama ve temsili seçmen paneliyle belirlenmesi, bakan adaylarının halk ve bağımsız uzman kurulunun birlikte puanladığı açık bir yarışla seçilmesi, seçilenlerin ise ortak hedeflere bağlı bir performans sistemiyle düzenli olarak ölçülmesi. Puanlama, küçük örneklem yanlılığını Wilson alt sınırıyla, erişim farklarını logaritmik bir ölçekle, zaman içindeki dalgalanmayı üstel düzleştirmeyle dengeler.</p>
+   <p style="margin:0">Çalışma herhangi bir siyasi parti, hareket ya da kampanya adına hazırlanmamıştır. Model bir yöntem önerisidir ve hukuki, istatistiksel ve kurumsal açılardan sınanmayı bekleyen bir taslaktır.</p>
+  </div>
+  <div class="layers" aria-label="Modelin katmanları">
+   <div class="layer"><span class="lab">1. katman</span><b>Liderin seçimi</b><span>Cumhurbaşkanı adayını kim belirler?</span></div>
+   <div class="layer"><span class="lab">2. katman</span><b>Ekibin seçimi: Açık Kabine</b><span>Bakanları kim, hangi ölçütle belirler?</span></div>
+   <div class="layer"><span class="lab">3. katman</span><b>Denetim</b><span>Seçilenler nasıl hesap verir?</span></div>
+   <div class="bind">Bağlayıcı unsur: Ortak Yönetim Programı. Adaylar bu programa göre yarışır, bakanlar bu programa göre ölçülür.</div>
+  </div>
+ </div>
+</section>
+
+<nav class="toc" aria-label="Bölümler"><div class="wrap">
+ <a href="#sorun">1. Sorun</a><a href="#ilkeler">2. İlkeler</a><a href="#lider">3. Liderin seçimi</a><a href="#kabine">4. Açık Kabine</a><a href="#denetim">5. Denetim</a><a href="#guven">6. Güvenilirlik</a><a href="#hukuk">7. Hukuki çerçeve</a><a href="#plan">8. Araştırma planı</a><a href="#kaynak">Kaynaklar</a>
+</div></nav>
+
+<section class="band" id="sorun">
+ <div class="wrap">
+  <h2>1. Sorun: Seçmen seçenekler arasında tercih yapıyor, seçenekleri belirleme sürecine katılmıyor</h2>
+  <p>Demokrasilerde seçmenin etkisi çoğunlukla sandık gününe sıkışır. Adayların belirlenmesi ise genellikle parti örgütlerinin iç süreçlerinde gerçekleşir. Uluslararası ölçümler demokratik kurumlara duyulan güvenin gerilediğini gösteriyor: V-Dem Enstitüsü'nün 2026 raporuna göre 2025 sonunda dünyada 92 otokrasiye karşılık 87 demokrasi bulunuyordu [1].</p>
+  <p>Türkiye bağlamında aday belirleme sürecini etkileyen yapısal unsurlar şöyle özetlenebilir:</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Unsur</th><th>Açıklama</th></tr></thead>
+   <tbody>
+    <tr><td><b>Aday belirleme yetkisi</b></td><td>Siyasi Partiler Kanunu, aday belirlemede parti genel merkezlerine geniş bir takdir alanı tanır [2]. Bu durum adayın hesap verebilirliğini seçmenden çok parti yönetimine yöneltebilir.</td></tr>
+    <tr><td><b>Seçim barajı</b></td><td>Ülke barajı 2022'de %10'dan %7'ye indirilmiştir [3]. Baraj, seçmenin "oyum boşa gider mi" kaygısıyla stratejik oy kullanmasını etkileyen bir unsur olarak tartışılır.</td></tr>
+    <tr><td><b>Salt çoğunluk kuralı</b></td><td>Cumhurbaşkanı seçiminde geçerli oyların yarısından fazlası gerekir. Bu kural ittifak oluşumunu teşvik eden bir unsur olarak literatürde ele alınır.</td></tr>
+    <tr><td><b>Partisiz adaylık</b></td><td>Anayasa'nın 101. maddesi 100 bin seçmen imzasıyla adaylık yolunu açar. 2023'te aday adaylarının yatırdığı ücret 555.980 TL idi ve imza süreci birkaç gün sürdü [4].</td></tr>
+    <tr><td><b>Seçeneklere güven</b></td><td>Nisan 2026'da yapılan bir ankette "Türkiye'nin sorunlarını hangi parti çözebilir?" sorusuna katılımcıların %35,5'i "Hiçbiri" yanıtını verdi [5].</td></tr>
+   </tbody>
+  </table></div>
+  <p>Bu unsurlar tek bir partiye ya da döneme özgü değildir; aday belirleme sürecinin yapısından kaynaklanır. Çalışmanın sorusu şudur: Mevcut hukuki çerçeve içinde, yurttaşın aday belirleme ve yürütme ekibinin seçimi aşamalarına düzenli, ölçülebilir ve şeffaf biçimde katılması mümkün müdür?</p>
+ </div>
+</section>
+
+<style>
+#ilkeler{background:var(--pan)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.four div{background:var(--bg);border-radius:14px;padding:18px}
+.four b{font:800 20px Archivo,sans-serif;display:block;margin-bottom:6px;color:var(--acc)}
+.four p{font-size:16px;margin:0}
+@media(max-width:860px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ilkeler">
+ <div class="wrap">
+  <h2>2. Model dört ilkeye dayanır</h2>
+  <div class="four">
+   <div><b>Meşruiyet</b><p>Yurttaşların açık tercihi hiçbir kurul tarafından tersine çevrilemez.</p></div>
+   <div><b>Liyakat</b><p>Uzmanlık, yönetim becerisi ve siyasi sorumluluk birlikte ölçülür.</p></div>
+   <div><b>Şeffaflık</b><p>Her puan, her kura ve her karar gerekçesiyle yayımlanır.</p></div>
+   <div><b>Süreklilik</b><p>Hesap verme seçim günüyle bitmez; düzenli ve ölçülebilir biçimde sürer.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.steps div{border-top:4px solid var(--acc);padding-top:10px}
+.steps b{font-family:Archivo,sans-serif;display:block}
+.steps span{font-size:15px;color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sim{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--deep);color:#fff;border-radius:16px;padding:20px 22px;margin-top:20px}
+.sim p{margin:0;color:#cfe1e6;flex:1 1 300px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Archivo,sans-serif;text-decoration:none;background:var(--acc);color:#fff}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.out td{color:var(--mut)}
+</style>
+<section class="band" id="lider">
+ <div class="wrap">
+  <h2>3. Liderin seçimi: Aylık oylama, birikimli puan, üç ayda bir eleme</h2>
+  <p>Modelde cumhurbaşkanı adayı tek bir kurul kararıyla değil, seçimden önceki aylara yayılan açık bir süreçle belirlenir. Her ay 10 aday yarışır. Her aday aynı üç soruyu yanıtlayan 5 dakikalık bir video yayımlar: <i>Neyi değiştireceksin? Nasıl? Ne zaman?</i> Adaylar için tek siyasi ölçüt, son bir yılda herhangi bir siyasi partide yöneticilik yapmamış olmaktır. Bu ölçüt bağımsızlığı gözetirken örgütlü siyasetten gelen kişileri dışlamaz.</p>
+  <h3>Bir ayın akışı</h3>
+  <div class="steps">
+   <div><b>1. hafta</b><span>10 adayın videosu aynı gün, aynı saatte, aynı kanaldan yayımlanır.</span></div>
+   <div><b>2. hafta</b><span>Her aday için "Evet / Hayır" oylaması 7 gün açık kalır.</span></div>
+   <div><b>3. hafta</b><span>Sosyal medya ve temsili panel sonuçları birlikte açıklanır.</span></div>
+   <div><b>4. hafta</b><span>Eleme ayıysa 3 yeni aday tanıtılır, sonraki ayın videoları çekilir.</span></div>
+  </div>
+  <p>Oylama iki kaynaktan gelir. Birincisi sosyal medya oylamasıdır; erişimi ve kamuoyu ilgisini ölçer. İkincisi bölge, yaş, cinsiyet, eğitim ve kır-kent dağılımı ülke nüfusuna uygun 2.000 kişilik temsili bir seçmen panelidir. Sosyal medya kullanıcıları nüfusu temsil etmediği ve sahte hesaplar panele ulaşamadığı için panel, sonucu hem daha temsilî hem de manipülasyona daha dayanıklı kılar.</p>
+
+  <h3>Puan formülü</h3>
+  <p>Aday <i>i</i> için bir turda <i>E</i> Evet, <i>H</i> Hayır oyu, <i>n</i> = <i>E</i> + <i>H</i> toplam oy ve <i>p</i> = <i>E</i>/<i>n</i> Evet oranıdır.</p>
+  <p><b>Kabul puanı (Wilson alt sınırı).</b> Evet oranını, oy sayısının azlığına göre aşağı çeker; az oyla gelen yüksek oran şansa bağlı olabilir. <i>z</i> = 1,96 (%95 güven düzeyi).</p>
+  <div class="eq"><math display="block"><mi>W</mi><mo>=</mo><mfrac><mrow><mi>p</mi><mo>+</mo><mfrac><msup><mi>z</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo>−</mo><mi>z</mi><msqrt><mfrac><mrow><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mi>n</mi></mfrac><mo>+</mo><mfrac><msup><mi>z</mi><mn>2</mn></msup><mrow><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></msqrt></mrow><mrow><mn>1</mn><mo>+</mo><mfrac><msup><mi>z</mi><mn>2</mn></msup><mi>n</mi></mfrac></mrow></mfrac></math></div>
+  <p><b>Erişim puanı.</b> Adayın Evet sayısını, o turda en çok Evet alan adayınkiyle karşılaştırır. Logaritma, geniş kitleye sahip adayın avantajını yumuşatır: 10 kat fazla oy, 10 kat fazla puan anlamına gelmez.</p>
+  <div class="eq"><math display="block"><mi>R</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>E</mi><mo>)</mo></mrow><mrow><mi>ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>E</mi><mi>max</mi></msub><mo>)</mo></mrow></mfrac></math></div>
+  <p><b>Halk puanı.</b> Sosyal medya bileşeni kabul ile erişimin geometrik ortalamasıdır; biri sıfıra yaklaşırsa puan da sıfıra yaklaşır. Panelde her üye her adayı değerlendirdiği için yalnızca kabul ölçülür. İki bileşen eşit ağırlıklıdır.</p>
+  <div class="eq"><math display="block"><mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msqrt><msup><mi>W</mi><mtext>sosyal medya</mtext></msup><mo>·</mo><msup><mi>R</mi><mtext>sosyal medya</mtext></msup></msqrt><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>W</mi><mtext>panel</mtext></msup></math></div>
+  <p><b>Birikimli puan.</b> Bu turun puanı geçmiş turlarla harmanlanır; böylece tek bir iyi ya da kötü ay adayın sonucunu belirlemez. Önerilen değer λ = 0,5'tir. Yeni adayın birikimli puanı ilk turunda o turun puanına eşittir.</p>
+  <div class="eq"><math display="block"><msub><mi>S</mi><mi>t</mi></msub><mo>=</mo><mi>λ</mi><msub><mi>S</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo>)</mo><msub><mi>P</mi><mi>t</mi></msub></math></div>
+  <p><b>Kurallar.</b> Toplam oyu 1.000'in altında kalan oylama geçersiz sayılır ve aday o tur son sıraya yerleşir. Üç ayda bir, birikimli puanı en düşük 3 aday elenir; yeni aday ilk turunda elenemez. Puan farkı 0,001'den küçükse o tur daha çok Evet alan aday üstte sayılır.</p>
+
+  <h3>Örnek bir eleme ayı</h3>
+  <p class="note">Uydurma sayılarla hazırlanmış bir örnektir; sadelik için yalnızca sosyal medya bileşeni gösterilmiştir.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Aday</th><th>Evet</th><th>Hayır</th><th>W</th><th>R</th><th>P</th><th>Önceki S</th><th>S</th><th>Sonuç</th></tr></thead>
+   <tbody id="ornek"></tbody>
+  </table></div>
+  <p>Örnek, formülün iki temel özelliğini gösterir. En çok Evet oyunu alan H adayı, neredeyse aynı sayıda Hayır oyu da aldığı için yalnızca 6. sıradadır: toplumu bölen bir aday yalnızca destekçi sayısıyla öne geçemez. %94 kabul oranına sahip E adayı ise yalnızca 850 kişiye ulaşabildiği için asgari katılım eşiğinin altında kalmış ve elenmiştir.</p>
+
+  <div class="sim"><p>Formülü kendiniz deneyin: örnek adaylara oy verin, ayı kapatın ve eleme turlarının nasıl işlediğini görün.</p><a class="btn" href="simulasyon/">Simülasyonu aç →</a></div>
+ </div>
+</section>
+
+<style>
+#kabine{background:var(--pan)}
+.grp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 22px}
+.grp div{background:var(--bg);border-radius:14px;padding:16px}
+.grp b{font-family:Archivo,sans-serif;display:block;margin-bottom:6px}
+.grp ul{margin:0;padding-left:18px;font-size:15px;color:var(--mut)}
+@media(max-width:860px){.grp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grp{grid-template-columns:minmax(0,1fr)}}
+.split{display:flex;height:44px;border-radius:10px;overflow:hidden;font:700 15px Archivo,sans-serif;color:#fff;margin:8px 0 6px}
+.split div{display:flex;align-items:center;padding:0 14px}
+.panel7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 18px}
+.panel7 div{background:var(--bg);border-radius:10px;padding:10px 6px;text-align:center;font:600 13px/1.3 Archivo,sans-serif}
+@media(max-width:600px){.panel7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="kabine">
+ <div class="wrap">
+  <h2>4. Açık Kabine: Bakan adayları seçimden önce yarışır</h2>
+  <p>Seçmen cumhurbaşkanını seçer ama ülkeyi her gün yöneten bakanları seçimden önce çoğu zaman tanımaz. Açık Kabine, her bakanlık için alanında en az 10 yıl deneyimi olan ve bunun en az 5 yılında bir kurumu, ekibi ya da bütçeyi yönetmiş 10 adayın planlarını kamuoyu önünde anlattığı bir yarış önerir. Yükü dengelemek için 17 bakanlık dört gruba ayrılır ve her ay bir grup oylanır.</p>
+  <div class="grp">
+   <div><b>Ekonomi</b><ul><li>Hazine ve Maliye</li><li>Ticaret</li><li>Sanayi ve Teknoloji</li><li>Enerji ve Tabii Kaynaklar</li></ul></div>
+   <div><b>Toplum</b><ul><li>Sağlık</li><li>Millî Eğitim</li><li>Aile ve Sosyal Hizmetler</li><li>Çalışma ve Sosyal Güvenlik</li></ul></div>
+   <div><b>Devlet ve güvenlik</b><ul><li>Adalet</li><li>İçişleri</li><li>Dışişleri</li><li>Millî Savunma</li></ul></div>
+   <div><b>Yaşam ve altyapı</b><ul><li>Çevre, Şehircilik ve İklim Değişikliği</li><li>Tarım ve Orman</li><li>Ulaştırma ve Altyapı</li><li>Kültür ve Turizm</li><li>Gençlik ve Spor</li></ul></div>
+  </div>
+  <h3>Puanın %70'i halktan, %30'u bağımsız uzman kurulundan</h3>
+  <div class="split" aria-label="Puan dağılımı: yüzde 70 halk, yüzde 30 uzman kurulu"><div style="width:70%;background:var(--deep)">Halk (sosyal medya + panel) %70</div><div style="width:30%;background:var(--acc)">Uzman %30</div></div>
+  <div class="eq"><math display="block"><mi>B</mi><mo>=</mo><mi>α</mi><mi>P</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo><mi>U</mi><mo>,</mo><mspace width="1em"/><mi>α</mi><mo>=</mo><mn>0,7</mn></math></div>
+  <p>Bakanlık bir popülerlik yarışması olmamalıdır; uzman puanı (<i>U</i>) bu dengeyi kurar. Uzman kurulu 7 kişiden oluşur ve her turda kurayla yenilenir. Puan, dört ölçüte göre verilen puanların uç değerleri atılmış ortalamasıdır.</p>
+  <div class="panel7"><div>Akademisyen</div><div>Akademisyen</div><div>Meslek kuruluşu</div><div>Meslek kuruluşu</div><div>Sahadan uygulayıcı</div><div>Sahadan uygulayıcı</div><div>Kurayla yurttaş</div></div>
+  <p>Kura havuzu denetlenebilir kaynaklardan oluşur: akademisyenler YÖK Akademik kayıtlarından, meslek temsilcileri meslek birliklerinin listelerinden, uygulayıcılar ve yurttaşlar açık başvurudan gelir. Havuz ve seçilme şartları kuradan önce yayımlanır, kura noter huzurunda ve kamuya açık çekilir, her üyenin verdiği puan adıyla birlikte yayımlanır.</p>
+  <h3>Değerlendirme aşamaları</h3>
+  <p>Uygun adayların yazılı planları önce adları gizlenerek okunur. Ardından o bakanlığa özgü bir kriz senaryosu bütün adaylara aynı anda verilir ve adaylar ilk 72 saatte ne yapacaklarını 72 saat içinde yazılı olarak yanıtlar. Son aşamada adayların videoları aynı gün yayımlanır ve halk, panel ve uzman kurulu puanlarını verir.</p>
+  <h3>Atama taahhüdü</h3>
+  <p>Anayasa'nın 106. maddesine göre bakanları cumhurbaşkanı atar. Model bu yetkiyi değiştirmez; bunun yerine adayın seçimden önce kamuoyu önünde gönüllü bir taahhüt vermesini öngörür: her bakanlığa yarışın ilk üçü arasından birini atamak, birinciyi atamazsa gerekçesini açıklamak. Böylece seçmen, oy verdiği adayın hangi ekiple çalışacağını sandıktan önce bilir.</p>
+  <h3>Ortak Yönetim Programı</h3>
+  <p>Her biri kendi alanında başarılı bakanlar, birbiriyle çelişen politikalar da üretebilir. Bu nedenle bakan yarışından önce cumhurbaşkanı adayı en fazla yedi ulusal hedeften oluşan bir Ortak Yönetim Programı yayımlar ve program da oylanır. Her hedefin bir öncü bakanlığı ve katkı veren bakanlıkları vardır. Bakan adayları bu hedeflere nasıl katkı vereceklerini anlatarak yarışır.</p>
+ </div>
+</section>
+
+<style>
+.kbar{display:flex;height:44px;border-radius:10px;overflow:hidden;font:700 15px Archivo,sans-serif;color:#fff;margin:8px 0 18px}
+.kbar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+</style>
+<section class="band" id="denetim">
+ <div class="wrap">
+  <h2>5. Denetim: Bakan hem kendi alanından hem ortak hedeflerden sorumludur</h2>
+  <p>Seçilen bakanlar üç ayda bir, herkese açık bir Performans Panosu'nda ölçülür. Taslak formülde ortak hedef ağırlığı bakanlık göstergeleriyle eşit tutulmuştur; amaç, bakanlıklar arası koordinasyonu her bakanın kendi çıkarı hâline getirmektir.</p>
+  <div class="eq"><math display="block"><mi>K</mi><mo>=</mo><mn>0,4</mn><mi>G</mi><mo>+</mo><mn>0,4</mn><mi>O</mi><mo>+</mo><mn>0,2</mn><mi>H</mi></math></div>
+  <div class="kbar" aria-label="Performans puanının dağılımı"><div style="width:40%;background:var(--deep)">Bakanlık göstergeleri (G) %40</div><div style="width:40%;background:#2a7184">Ortak hedefler (O) %40</div><div style="width:20%;background:var(--acc)">Halk (H) %20</div></div>
+  <p><i>G</i>, mümkün olduğunca TÜİK ve Merkez Bankası gibi resmî kaynaklardan alınan 3–5 bakanlık göstergesini; <i>O</i>, ortak hedeflerdeki ilerlemeye katkıyı; <i>H</i>, halk ve panel değerlendirmesini ifade eder. İki dönem üst üste son sırada kalan bakan için cumhurbaşkanı ya görev değişikliği yapar ya da kamuoyuna gerekçe açıklar.</p>
+  <p>Kamu yönetimi literatüründe performans göstergelerinin bilinen yan etkileri vardır; en önemlisi ölçülenin iyileştirilip ölçülmeyenin ihmal edilmesidir. Göstergelerin seçimi, farklı birimlerdeki göstergelerin normalleştirilmesi, kontrol dışı olaylar (afet, küresel kriz) için düzeltme kuralı ve ortak hedef katkısının bakanlıklar arasında paylaştırılması modelin açık sorularıdır.</p>
+ </div>
+</section>
+
+<section class="band" id="guven" style="background:var(--pan)">
+ <div class="wrap">
+  <h2>6. Oylamanın güvenilirliği: Sosyal medya oylaması bir kamuoyu sinyalidir, resmî seçim değildir</h2>
+  <p>Sosyal medya anketlerinde oylar gizlidir, ancak oy verenin gerçek bir seçmen olup olmadığı doğrulanamaz. Model bu sınırı açıkça kabul eder ve sonuçları kesin bir seçim sonucu olarak değil, kamuoyu eğilimi olarak sunar.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Risk</th><th>Önlem</th></tr></thead>
+   <tbody>
+    <tr><td>Sahte hesaplarla oy şişirme</td><td>Halk puanının yarısı sahte hesapların ulaşamadığı temsili panelden gelir; ani oy sıçramaları kamuya açık raporlanır.</td></tr>
+    <tr><td>Ülke dışından oy</td><td>Sonuçlar kamuoyu eğilimi olarak sunulur.</td></tr>
+    <tr><td>Geniş kitleli adayın avantajı</td><td>Bütün videolar ve oylamalar tek bir kanaldan, aynı saatte yayımlanır; erişim puanı logaritmiktir.</td></tr>
+    <tr><td>Sosyal medya kullanmayan seçmen</td><td>Temsili panel bu seçmenleri de kapsar; orta vadede kimlik doğrulamalı bir oylama sistemi öngörülür.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="hukuk">
+ <div class="wrap">
+  <h2>7. Hukuki çerçeve: Modelin çekirdeği anayasa değişikliği gerektirmez</h2>
+  <p>Aşağıdaki tablo bir ilk değerlendirmedir ve bir hukukçu tarafından doğrulanması gerekir.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Unsur</th><th>İlgili düzenleme</th><th>İlk değerlendirme</th></tr></thead>
+   <tbody>
+    <tr><td>Partisiz cumhurbaşkanı adaylığı</td><td>Anayasa m. 101</td><td>100 bin seçmen imzasıyla bugün mümkün</td></tr>
+    <tr><td>Bakanların yarışma sonucuna göre atanması</td><td>Anayasa m. 106</td><td>Gönüllü taahhüt olarak mümkün; hukuken bağlayıcı değil</td></tr>
+    <tr><td>Uygulayıcı yapının örgüt biçimi</td><td>2820 sayılı Siyasi Partiler Kanunu; 5253 sayılı Dernekler Kanunu</td><td>Parti, dernek ya da platform seçeneklerinin sınırları incelenmeli</td></tr>
+    <tr><td>Oylama ve seçmen paneli verileri</td><td>6698 sayılı Kişisel Verilerin Korunması Kanunu</td><td>Siyasi görüş özel nitelikli kişisel veridir; açık rıza ve veri güvenliği kuralları belirlenmeli</td></tr>
+    <tr><td>Seçim döneminde oylama ve yayın</td><td>298 sayılı Seçimlerin Temel Hükümleri Kanunu</td><td>Propaganda ve anket yayını yasaklarının etkisi incelenmeli</td></tr>
+    <tr><td>Performans sisteminin bağlayıcılığı</td><td>Mevcut düzenleme yok</td><td>Gönüllü olarak mümkün; bağlayıcı olması yasal düzenleme gerektirir</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<style>
+#plan{background:var(--pan)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cols ul,.cols ol{padding-left:20px;margin:0}
+.cols li{margin-bottom:8px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plan">
+ <div class="wrap">
+  <h2>8. Araştırma planı ve açık sorular</h2>
+  <div class="cols">
+   <div>
+    <h3 style="margin-top:0">Literatür taraması</h3>
+    <ul>
+     <li>Temsil krizi ve demokratik gerileme</li>
+     <li>Aday belirleme ve parti içi demokrasi; ön seçim türlerinin karşılaştırılması</li>
+     <li>Müzakereci demokrasi, yurttaş meclisleri ve kurayla seçim</li>
+     <li>Sosyal seçim kuramı: onay oylaması ve puanlama yöntemlerinin manipülasyona dayanıklılığı</li>
+     <li>Küçük örneklemlerde Wilson aralığı; üstel düzleştirme</li>
+     <li>Bakan seçiminde liyakat ile siyasi sorumluluk arasındaki gerilim</li>
+     <li>Kamuda performans yönetimi ve göstergeye oynama</li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Simülasyon testleri</h3>
+    <ul>
+     <li>Sosyal medya oylarına %5, %10 ve %20 sahte oy eklendiğinde sıralamanın değişimi</li>
+     <li>Organize bir "Hayır" kampanyasının güçlü bir adayı eletmek için gereken büyüklüğü</li>
+     <li>α, λ ve asgari katılım eşiğine duyarlılık</li>
+     <li>Yeni adayların sistematik avantajı ya da dezavantajı</li>
+     <li>Toplumu bölen bir adayın kazanma olasılığının yalnızca Evet sayısına dayalı sisteme göre değişimi</li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Uygulama aşamaları</h3>
+    <ol>
+     <li><b>Pilot:</b> Modelin tek bir şehirde, belediye düzeyinde sınanması; katılım, manipülasyon girişimleri ve maliyetin ölçülmesi.</li>
+     <li><b>Değerlendirme:</b> Parametrelerin pilot sonuçlarına göre güncellenmesi.</li>
+     <li><b>Kurumsallaşma:</b> Kimlik doğrulamalı oylama sistemi ve panel altyapısı.</li>
+     <li><b>Ulusal ölçek:</b> Üç katmanın birlikte uygulanması.</li>
+    </ol>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Açık sorular</h3>
+    <ul>
+     <li>Cumhurbaşkanı adayı yarışında da uzman puanı olmalı mı?</li>
+     <li>Aday ve bakan yarışları için aynı eleme takvimi mi kullanılmalı?</li>
+     <li>Temsili panel her ay mı, yalnızca eleme turlarında mı yapılmalı?</li>
+     <li>Ortak hedef katkısı bakanlıklar arasında eşit mi, önceden belirlenmiş oranlarla mı paylaştırılmalı?</li>
+     <li>"Katılımcı yönetim" adı, işletme literatüründeki aynı adlı kavramla karıştırılabilir mi?</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#kaynak ol{padding-left:22px;font-size:15px}
+#kaynak li{margin-bottom:8px;overflow-wrap:anywhere}
+</style>
+<section class="band" id="kaynak">
+ <div class="wrap">
+  <h2>Kaynaklar</h2>
+  <ol>
+   <li>V-Dem Enstitüsü 2026 raporu üzerine: <a href="https://m.thewire.in/article/government/democracy-declines-globally-india-among-largest-electoral-autocracies-v-dem-report">The Wire</a></li>
+   <li>Siyasi Partiler Kanunu ve aday belirleme yetkisi üzerine: <a href="https://www.hurriyet.com.tr/yazarlar/oral-calislar/chp-onsecimle-parti-ici-demokrasiye-kapi-aciyor-28568544">Hürriyet, Oral Çalışlar</a></li>
+   <li>Seçim barajının %7'ye indirilmesi: <a href="https://www.trthaber.com/haber/gundem/secim-kanununda-degisiklik-resmi-gazetede-secim-baraji-yuzde-7ye-indi-670068.html">TRT Haber</a></li>
+   <li>Seçmenlerce gösterilen cumhurbaşkanı adaylığı başvuru süreci: <a href="https://haber.sol.org.tr/haber/secmenlerce-aday-gosterilecek-cumhurbaskani-adaylarinin-basvuru-suresi-bitti-369306">sol.org.tr</a>; imza süreci: <a href="https://www.turkiyegazetesi.com.tr/politika/meclis-disi-adaylarin-zorlu-maratonu-945368">Türkiye Gazetesi</a></li>
+   <li>Asal Araştırma, Nisan 2026 anketi: <a href="https://www.cumhuriyet.com.tr/ekonomi/turkiye-nin-tek-gundemi-ekonomi-ve-hayat-pahaliligi-yonetime-guven-taban-seviyede-2497447">Cumhuriyet</a></li>
+  </ol>
+  <p class="note" style="margin-top:24px">Bu sayfa bir çalışma taslağıdır ve yazarın kişisel akademik görüşlerini yansıtır. Herhangi bir kurumu, siyasi partiyi ya da hareketi temsil etmez.</p>
+ </div>
+</section>
+
+<footer class="band" style="background:var(--deep2);color:#9fc0c9;padding-block:28px">
+ <div class="wrap" style="font:500 14px Archivo,sans-serif">© <span id="yr"></span> Bozkurt Ramazan Şahin · <a href="/" style="color:#fff">Ana sayfa</a></div>
+</footer>
+
+<script>
+{
+const R=[["C","9.000","1.000","0,894","0,826","0,859","yeni","0,859","1."],["B","38.000","9.000","0,805","0,957","0,878","0,65","0,764","2."],["A","42.000","18.000","0,696","0,966","0,820","0,70","0,760","3."],["F","25.000","5.000","0,829","0,919","0,873","0,60","0,736","4."],["I","15.000","3.000","0,828","0,873","0,850","0,58","0,715","5."],["H","61.000","59.000","0,506","1,000","0,711","0,62","0,665","6."],["D","30.000","30.000","0,496","0,936","0,681","0,55","0,616","7. (eşitlikte Evet sayısıyla)"],["J","5.000","5.000","0,490","0,773","0,616","yeni","0,616","Elenir"],["G","12.000","12.000","0,494","0,852","0,649","0,50","0,574","Elenir"],["E","800","50","0,923","0,607","0,748","yeni","0,748","Elenir (asgari katılım yok)"]];
+document.getElementById('ornek').innerHTML=R.map(r=>`<tr${r[8].startsWith('Elenir')?' class="out"':''}><td><b>${r[0]}</b></td>${r.slice(1,8).map(v=>`<td class="n">${v}</td>`).join('')}<td>${r[8]}</td></tr>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

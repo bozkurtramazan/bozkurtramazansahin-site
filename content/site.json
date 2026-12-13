@@ -9,7 +9,17 @@
   "email": "",
   "institution": "",
   "links": [],
-  "projects": [],
+  "projects": [
+    {
+      "title": "Katılımcı Yönetim Modeli",
+      "title_en": "Participatory Governance Model",
+      "summary": "Cumhurbaşkanı adayının ve bakanların belirlenmesinde yurttaş katılımını artırmayı amaçlayan bir yönetim modeli önerisi: puanlama yöntemi, Açık Kabine, performans ölçümü ve hukuki çerçeve.",
+      "summary_en": "A governance model proposal for increasing citizen participation in selecting presidential candidates and ministers: scoring method, an open cabinet, performance measurement and legal framework.",
+      "years": "2026 – devam ediyor",
+      "years_en": "2026 – ongoing",
+      "url": "/calisma/katilimci-yonetim/"
+    }
+  ],
   "timeline": [
     {
       "years": "Devam ediyor",
