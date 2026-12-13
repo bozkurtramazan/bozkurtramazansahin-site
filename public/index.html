@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bozkurt Ramazan Şahin</title>
-<meta name="description" content="Bozkurt Ramazan Şahin'in kişisel web sitesi / personal website: suç istihbaratı, kamu yönetimi, kamu güvenliği.">
+<title>Bozkurt Ramazan Şahin · Suç istihbaratı – Kamu yönetimi – Kamu güvenliği</title>
+<meta name="description" content="Bozkurt Ramazan Şahin: suç istihbaratı, kamu yönetimi ve kamu güvenliği üzerine çalışmalar, projeler ve blog yazıları. Personal website: crime intelligence, public administration, public security.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Bozkurt Ramazan Şahin">
+<meta property="og:description" content="Suç istihbaratı – Kamu yönetimi – Kamu güvenliği">
+<meta property="og:locale" content="tr_TR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bozkurt Ramazan Şahin","description":"Suç istihbaratı, kamu yönetimi ve kamu güvenliği","alumniOf":{"@type":"CollegeOrUniversity","name":"Bilkent Üniversitesi"},"knowsAbout":["Suç istihbaratı","Kamu yönetimi","Kamu güvenliği","İstihbarat çalışmaları"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -197,7 +202,7 @@ const safeUrl=u=>/^(https?:|mailto:|\/|#)/i.test(String(u||'').trim())?String(u)
 const COL={teal:'#0f3b4a',coral:'#ff5a3c',sea:'#2a7184',mustard:'#c9921b'};
 const AY={tr:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
 const T={tr:{menu:'Menü',home:'Ana sayfa',projects:'Projeler',about:'Hakkında',contact:'İletişim',high:'Öne çıkanlar',cv:'Özgeçmiş',links:'Bağlantılar',read:'Yazıyı oku →',open:'Çalışmayı incele →',more:'Devamı →',all:'← Tüm yazılar',sw:'EN'},en:{menu:'Menu',home:'Home',projects:'Projects',about:'About',contact:'Contact',high:'Highlights',cv:'Education',links:'Links',read:'Read post →',open:'View the study (Turkish) →',more:'Read more →',all:'← All posts',sw:'TR'}};
-let L='tr';try{L=localStorage.getItem('dil')||(/^tr/i.test(navigator.language||'tr')?'tr':'en')}catch(e){}
+let L='tr';try{L=localStorage.getItem('dil')||'tr'}catch(e){}
 if(!T[L])L='tr';
 const t=k=>T[L][k];
 const f=(o,k)=>L=='en'&&o&&o[k+'_en']?o[k+'_en']:(o?o[k]:'')||'';
@@ -244,7 +249,7 @@ function route(){
   y.innerHTML=`<a class="back" href="#blog">${t('all')}</a><h1>${esc(f(p,'title'))}</h1><div class="d">${tarih(p.date)}</div>${p.cover?`<img class="cov" src="${esc(safeUrl(p.cover))}" alt="">`:''}<div class="body">${L=='en'&&p.html_en?p.html_en:p.html}</div>`;
   document.title=f(p,'title')+' · '+(S.name||'');window.scrollTo(0,0);
  }else{
-  $('#home').hidden=false;y.hidden=true;document.title=S.name||'Bozkurt Ramazan Şahin';
+  $('#home').hidden=false;y.hidden=true;document.title=(S.name||'Bozkurt Ramazan Şahin')+(f(S,'tagline')?' · '+f(S,'tagline'):'');
  }
 }
 addEventListener('hashchange',route);
